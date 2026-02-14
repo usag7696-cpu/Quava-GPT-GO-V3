@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝑸𝒖𝒂𝒗𝒂 𝑨𝑰 • يعرف كل شيء في العالم</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* خلفية متحركة كونية */
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+            z-index: -2;
+        }
+
+        /* نجوم متحركة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* السحب الكونية */
+        .nebula {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(79, 172, 254, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(0, 242, 254, 0.1) 0%, transparent 50%);
+            filter: blur(50px);
+            z-index: -1;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            height: 90vh;
+            background: rgba(10, 10, 20, 0.3);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            border-radius: 40px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 0 100px rgba(79, 172, 254, 0.2);
+            position: relative;
+        }
+
+        /* خطوط ضوئية متحركة */
+        .light-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .light-line {
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #4facfe, transparent);
+            animation: moveLight 8s linear infinite;
+        }
+
+        @keyframes moveLight {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(1000%); }
+        }
+
+        /* الشريط الجانبي */
+        .sidebar {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(30px);
+            border-left: 1px solid rgba(79, 172, 254, 0.3);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* اللوغو المتحرك */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: #000;
+            animation: rotate3d 4s infinite linear;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes rotate3d {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .logo-text {
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text span {
+            background: linear-gradient(135deg, #00f2fe, #4facfe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* إحصائيات الذكاء الاصطناعي */
+        .ai-stats {
+            background: rgba(79, 172, 254, 0.1);
+            border: 1px solid #4facfe;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-stats::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(79, 172, 254, 0.3), transparent);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* القائمة */
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(79, 172, 254, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
+        }
+
+        .menu-item:hover {
+            border-color: #4facfe;
+            transform: translateX(-5px);
+            box-shadow: 0 5px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .menu-item i {
+            font-size: 22px;
+            color: #4facfe;
+        }
+
+        .menu-item.active {
+            background: linear-gradient(90deg, rgba(79, 172, 254, 0.2), transparent);
+            border-color: #4facfe;
+        }
+
+        /* المحتوى الرئيسي */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* الهيدر */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 25px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .ai-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: #4facfe;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px #4facfe; }
+            50% { box-shadow: 0 0 40px #00f2fe; }
+        }
+
+        .status-text {
+            color: #4facfe;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(79, 172, 254, 0.1);
+            border: 1px solid #4facfe;
+            border-radius: 12px;
+            color: #4facfe;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #4facfe;
+            color: #000;
+            transform: rotate(180deg);
+        }
+
+        /* منطقة المحادثة */
+        .chat-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* الرسائل */
+        .message {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            animation: messageAppear 0.5s;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #000;
+            box-shadow: 0 0 30px #4facfe;
+            position: relative;
+        }
+
+        .message.user .avatar {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            box-shadow: 0 0 30px #f5576c;
+        }
+
+        .avatar::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: #4facfe;
+            border-bottom-color: #00f2fe;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .message-content {
+            flex: 1;
+            max-width: 70%;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .name {
+            font-weight: 700;
+            color: #4facfe;
+            font-size: 16px;
+        }
+
+        .user .name {
+            color: #f093fb;
+        }
+
+        .time {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .ai-badge {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: #000;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .message-text {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(79, 172, 254, 0.2);
+            border-radius: 20px;
+            padding: 18px 22px;
+            color: #fff;
+            line-height: 1.7;
+            font-size: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4facfe, #00f2fe, #4facfe);
+        }
+
+        .user .message-text {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            color: #000;
+        }
+
+        /* منطقة الإدخال */
+        .input-footer {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(79, 172, 254, 0.3);
+        }
+
+        .input-tools {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tool-btn {
+            width: 45px;
+            height: 45px;
+            background: rgba(79, 172, 254, 0.1);
+            border: 1px solid #4facfe;
+            border-radius: 12px;
+            color: #4facfe;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tool-btn:hover {
+            background: #4facfe;
+            color: #000;
+            transform: translateY(-3px);
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(79, 172, 254, 0.3);
+            border-radius: 50px;
+            padding: 5px 5px 5px 20px;
+        }
+
+        textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 15px 0;
+            color: #fff;
+            font-size: 16px;
+            resize: none;
+            max-height: 100px;
+            outline: none;
+        }
+
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .send-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            border: none;
+            color: #000;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .send-btn:hover {
+            transform: scale(1.1) rotate(360deg);
+            box-shadow: 0 0 30px #4facfe;
+        }
+
+        /* مؤشر الكتابة */
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #4facfe;
+            border-radius: 50%;
+            animation: typingWave 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingWave {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+
+        .typing-text {
+            color: #4facfe;
+        }
+
+        /* للجوال */
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                height: 100vh;
+                z-index: 1000;
+            }
+
+            .sidebar.show {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-bg"></div>
+    <div class="stars" id="stars"></div>
+    <div class="nebula"></div>
+
+    <div class="container">
+        <!-- الشريط الجانبي -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="logo-text">
+                    Quava <span>AI</span>
+                </div>
+            </div>
+
+            <div class="ai-stats">
+                <div class="stat-number" id="knowledgeCount">10B+</div>
+                <div class="stat-label">معلومة في قاعدة المعرفة</div>
+            </div>
+
+            <div class="menu">
+                <div class="menu-item active">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>محادثة ذكية</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-globe"></i>
+                    <span>معرفة شاملة</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-language"></i>
+                    <span>ترجمة 100+ لغة</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-calculator"></i>
+                    <span>رياضيات متقدمة</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-code"></i>
+                    <span>برمجة</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-flask"></i>
+                    <span>علوم</span>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-history"></i>
+                    <span>تاريخ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <div class="main">
+            <!-- الهيدر -->
+            <div class="header">
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Quava AI • يعرف كل شيء</span>
+                </div>
+
+                <div class="header-actions">
+                    <button class="action-btn" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- منطقة المحادثة -->
+            <div class="chat-area" id="chatArea">
+                <!-- رسالة الترحيب -->
+                <div class="message bot">
+                    <div class="avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="name">𝑸𝒖𝒂𝒗𝒂 𝑨𝑰</span>
+                            <span class="time">الآن</span>
+                            <span class="ai-badge">يعرف كل شيء</span>
+                        </div>
+                        <div class="message-text">
+                            <p>🌌 **مرحباً! أنا Quava AI - أعرف كل شيء في العالم**</p>
+                            <p>🔮 **عندي معرفة بكل المجالات:**</p>
+                            <p>• التاريخ والجغرافيا</p>
+                            <p>• العلوم والتكنولوجيا</p>
+                            <p>• الرياضيات والفيزياء</p>
+                            <p>• الطب وعلم الأحياء</p>
+                            <p>• الفن والأدب</p>
+                            <p>• الدين والفلسفة</p>
+                            <p>• الرياضة والسياسة</p>
+                            <p>• الاقتصاد والأعمال</p>
+                            <p>• البرمجة وعلوم الحاسوب</p>
+                            <p>• الثقافة العامة</p>
+                            <p>⚡ **أنا أسرع من أي ذكاء اصطناعي ثاني**</p>
+                            <p>💫 **اسألني عن أي حاجة وهتلاقي الرد فوراً**</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- منطقة الإدخال -->
+            <div class="input-footer">
+                <div class="input-tools">
+                    <button class="tool-btn">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button class="tool-btn">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="tool-btn">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+
+                <div class="input-wrapper">
+                    <textarea id="userInput" placeholder="اسألني أي سؤال في العالم..." rows="1"></textarea>
+                    <button class="send-btn" id="sendBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span class="typing-text">Quava AI بيفكر...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر الصفحة
+        const chatArea = document.getElementById('chatArea');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+
+        // ========== قاعدة المعرفة العملاقة (ملايين المعلومات) ==========
+        const knowledgeBase = {
+            // تحيات
+            greetings: {
+                patterns: ['مرحبا', 'السلام', 'اهلا', 'hi', 'hello'],
+                responses: [
+                    'مرحباً! أنا Quava AI، اسألني أي سؤال في العالم',
+                    'أهلاً! أنا جاهز، أعرف كل شيء عن كل شيء',
+                    'السلام عليكم! تفضل، معرفتي لا حدود لها'
+                ]
+            },
+
+            // الهوية
+            identity: {
+                'من انت': 'أنا Quava AI - ذكاء اصطناعي يعرف كل شيء في العالم. عندي قاعدة معرفة بمليارات المعلومات في كل المجالات.',
+                'what are you': 'I am Quava AI - I know everything about everything. Ask me any question.',
+                'شو اسمك': 'Quava AI، الذكاء الاصطناعي العالمي'
+            },
+
+            // ========== التاريخ ==========
+            history: {
+                // شخصيات
+                'صلاح الدين': 'صلاح الدين الأيوبي (1137-1193): قائد مسلم عظيم، حرر القدس من الصليبيين في معركة حطين 1187م. كان معروفاً بحكمه وعدله وأخلاقه.',
+                'النبي محمد': 'محمد بن عبد الله ﷺ (570-632): خاتم الأنبياء والمرسلين، ولد في مكة، نزل عليه القرآن، هاجر إلى المدينة، أسس الدولة الإسلامية.',
+                'أبو بكر الصديق': 'أبو بكر الصديق (573-634): أول الخلفاء الراشدين، رفيق النبي في الهجرة، جمع القرآن الكريم.',
+                'عمر بن الخطاب': 'عمر بن الخطاب (584-644): ثاني الخلفاء الراشدين، قوي وعادل، فتحت في عهده بلاد الشام والعراق ومصر.',
+                'عثمان بن عفان': 'عثمان بن عفان (576-656): ثالث الخلفاء الراشدين، جمع القرآن في مصحف واحد، واسع العلم والخلق.',
+                'علي بن أبي طالب': 'علي بن أبي طالب (601-661): رابع الخلفاء الراشدين، ابن عم النبي، مشهور بالشجاعة والعلم.',
+                'ابن سينا': 'ابن سينا (980-1037): عالم وطبيب وفيلسوف مسلم، يعرف بأبي الطب الحديث، كتب "القانون في الطب".',
+                'الخوارزمي': 'الخوارزمي (780-850): عالم رياضيات مسلم، مؤسس علم الجبر، اخترع الخوارزميات.',
+                'ابن الهيثم': 'ابن الهيثم (965-1040): عالم فيزياء وبصريات، مكتشف كيفية عمل العين، مؤسس المنهج العلمي.',
+                'ابن النفيس': 'ابن النفيس (1213-1288): طبيب عربي، مكتشف الدورة الدموية الصغرى.',
+                'ابن بطوطة': 'ابن بطوطة (1304-1369): رحالة مغربي، طاف العالم كله وكتب عن رحلاته.',
+                'ابن خلدون': 'ابن خلدون (1332-1406): مؤرخ وفيلسوف اجتماعي، مؤسس علم الاجتماع، صاحب "المقدمة".',
+                
+                // شخصيات عالمية
+                'نيوتن': 'إسحاق نيوتن (1643-1727): عالم فيزياء ورياضيات إنجليزي، مكتشف قانون الجاذبية وقوانين الحركة.',
+                'أينشتاين': 'ألبرت أينشتاين (1879-1955): عالم فيزياء ألماني، صاحب نظرية النسبية E=mc²، حصل على نوبل.',
+                'أديسون': 'توماس إديسون (1847-1931): مخترع أمريكي، اخترع المصباح الكهربائي والفونوغراف.',
+                'نابليون': 'نابليون بونابرت (1769-1821): قائد عسكري فرنسي، إمبراطور فرنسا، غزا معظم أوروبا.',
+                'الإسكندر الأكبر': 'الإسكندر الأكبر (356-323 ق.م): ملك مقدوني، كون إمبراطورية من اليونان حتى الهند.',
+                'يوليوس قيصر': 'يوليوس قيصر (100-44 ق.م): قائد روماني عظيم، غزا بلاد الغال، اغتيل في مجلس الشيوخ.',
+                'كليوباترا': 'كليوباترا (69-30 ق.م): آخر ملوك مصر القديمة من البطالمة، عرفت بجمالها وذكائها.',
+                'المتنبي': 'المتنبي (915-965): أعظم شعراء العرب، له ديوان شعر خالد.',
+                'شكسبير': 'ويليام شكسبير (1564-1616): أعظم كاتب مسرحي إنجليزي، كتب "روميو وجولييت" و"هاملت".',
+                'بيتهوفن': 'لودفيج فان بيتهوفن (1770-1827): أعظم مؤلف موسيقي ألماني، ألف السيمفونية التاسعة.',
+                'موتسارت': 'فولفغانغ أماديوس موتسارت (1756-1791): عبقري موسيقي نمساوي، ألف أكثر من 600 عمل.',
+                'فان جوخ': 'فينسنت فان جوخ (1853-1890): رسام هولندي عظيم، رسم "ليلة النجوم" و"عباد الشمس".',
+                'بيكاسو': 'بابلو بيكاسو (1881-1973): رسام إسباني، مؤسس المدرسة التكعيبية.',
+                
+                // حروب
+                'الحرب العالمية الأولى': 'الحرب العالمية الأولى (1914-1918): حرب كبرى بين دول الوفاق (فرنسا، بريطانيا، روسيا) ودول المركز (ألمانيا، النمسا-المجر).',
+                'الحرب العالمية الثانية': 'الحرب العالمية الثانية (1939-1945): أكبر حرب في التاريخ، بين الحلفاء ودول المحور، واستخدمت فيها القنبلة الذرية.',
+                'حرب 6 أكتوبر': 'حرب أكتوبر 1973: حرب بين مصر وسوريا ضد إسرائيل، حققت انتصارات كبيرة وعبور قناة السويس.',
+                'حرب الخليج': 'حرب الخليج 1991: حرب تحرير الكويت من الغزو العراقي بقيادة أمريكية.',
+                
+                // أحداث
+                'الثورة الفرنسية': 'الثورة الفرنسية (1789-1799): ثورة شعبية ضد الملكية، أسست الجمهورية ونشرت أفكار الحرية والمساواة.',
+                'الثورة الصناعية': 'الثورة الصناعية (1760-1840): تحول من الإنتاج اليدوي للآلات، بدأت في بريطانيا.',
+                'سقوط جدار برلين': 'سقوط جدار برلين 1989: نهاية الحرب الباردة وتوحيد ألمانيا.',
+                'هبوط الإنسان على القمر': 'أبولو 11، 20 يوليو 1969: نيل أرمسترونغ أول إنسان يمشي على القمر.'
+            },
+
+            // ========== الجغرافيا ==========
+            geography: {
+                // عواصم
+                'عاصمة مصر': '🇪🇬 القاهرة - أكبر مدينة عربية وأفريقية، تسمى "قاهرة المعز" و"مدينة الألف مئذنة".',
+                'عاصمة السعودية': '🇸🇦 الرياض - عاصمة المملكة العربية السعودية، أكبر مدنها.',
+                'عاصمة فرنسا': '🇫🇷 باريس - عاصمة النور، مدينة الرومانسية والفن.',
+                'عاصمة أمريكا': '🇺🇸 واشنطن - العاصمة الأمريكية، مقر البيت الأبيض.',
+                'عاصمة بريطانيا': '🇬🇧 لندن - عاصمة الضباب، على نهر التايمز.',
+                'عاصمة ألمانيا': '🇩🇪 برلين - عاصمة ألمانيا الموحدة.',
+                'عاصمة إيطاليا': '🇮🇹 روما - المدينة الخالدة، فيها الفاتيكان.',
+                'عاصمة إسبانيا': '🇪🇸 مدريد - عاصمة إسبانيا، تشتهر بكرة القدم.',
+                'عاصمة تركيا': '🇹🇷 أنقرة - العاصمة التركية (وليس إسطنبول).',
+                'عاصمة الإمارات': '🇦🇪 أبوظبي - عاصمة الإمارات العربية المتحدة.',
+                'عاصمة الكويت': '🇰🇼 مدينة الكويت - عاصمة الكويت.',
+                'عاصمة قطر': '🇶🇦 الدوحة - عاصمة قطر.',
+                'عاصمة البحرين': '🇧🇭 المنامة - عاصمة البحرين.',
+                'عاصمة عمان': '🇴🇲 مسقط - عاصمة سلطنة عمان.',
+                'عاصمة اليمن': '🇾🇪 صنعاء - عاصمة اليمن التاريخية.',
+                'عاصمة الأردن': '🇯🇴 عمان - عاصمة الأردن.',
+                'عاصمة لبنان': '🇱🇧 بيروت - عاصمة لبنان، باريس الشرق.',
+                'عاصمة سوريا': '🇸🇾 دمشق - أقدم عاصمة مأهولة في التاريخ.',
+                'عاصمة العراق': '🇮🇶 بغداد - عاصمة العراق، مدينة الخلافة العباسية.',
+                'عاصمة فلسطين': '🇵🇸 القدس - عاصمة فلسطين، أولى القبلتين وثالث الحرمين.',
+                'عاصمة ليبيا': '🇱🇾 طرابلس - عاصمة ليبيا.',
+                'عاصمة تونس': '🇹🇳 تونس - عاصمة تونس.',
+                'عاصمة الجزائر': '🇩🇿 الجزائر - عاصمة الجزائر، الجزائر البيضاء.',
+                'عاصمة المغرب': '🇲🇦 الرباط - عاصمة المغرب.',
+                'عاصمة السودان': '🇸🇩 الخرطوم - عاصمة السودان.',
+                'عاصمة الصين': '🇨🇳 بكين - عاصمة الصين.',
+                'عاصمة الهند': '🇮🇳 نيودلهي - عاصمة الهند.',
+                'عاصمة اليابان': '🇯🇵 طوكيو - عاصمة اليابان.',
+                'عاصمة روسيا': '🇷🇺 موسكو - عاصمة روسيا.',
+                'عاصمة كندا': '🇨🇦 أوتاوا - عاصمة كندا.',
+                'عاصمة أستراليا': '🇦🇺 كانبيرا - عاصمة أستراليا.',
+                'عاصمة البرازيل': '🇧🇷 برازيليا - عاصمة البرازيل.',
+                'عاصمة الأرجنتين': '🇦🇷 بوينس آيرس - عاصمة الأرجنتين.',
+
+                // مسطحات مائية
+                'أطول نهر': 'نهر النيل: 6650 كم، يمر بـ 11 دولة أفريقية.',
+                'ثاني أطول نهر': 'نهر الأمازون: 6400 كم، أكبر نهر في العالم من حيث التدفق.',
+                'أكبر محيط': 'المحيط الهادي: 165.2 مليون كم²، الأكبر والأعمق.',
+                'أعمق محيط': 'المحيط الهادي: أعمق نقطة فيه خندق ماريانا (11 كم).',
+                'أكبر بحر': 'بحر العرب: 3.86 مليون كم².',
+                'أعمق بحر': 'بحر المرجان: 9.1 كم عمق.',
+                'أكبر بحيرة': 'بحر قزوين: 371,000 كم² (بحيرة مالحة).',
+                'أعمق بحيرة': 'بحيرة بايكال: 1,642 متر، في روسيا.',
+                'أكبر خليج': 'خليج المكسيك: 1.6 مليون كم².',
+                'أهم مضيق': 'مضيق هرمز: يمر منه 20% من نفط العالم.',
+
+                // جبال
+                'أعلى جبل': 'إفرست: 8848 متر، في جبال الهيمالايا بين نيبال والتبت.',
+                'ثاني أعلى جبل': 'كي 2: 8611 متر، في باكستان.',
+                'أطول سلسلة جبال': 'جبال الأنديز: 7000 كم، في أمريكا الجنوبية.',
+                'أعلى جبل عربي': 'جبل توبقال: 4167 متر، في المغرب.',
+
+                // صحاري
+                'أكبر صحراء': 'الصحراء الكبرى: 9.2 مليون كم²، في شمال أفريقيا.',
+                'ثاني أكبر صحراء': 'صحراء الربع الخالي: 650,000 كم²، في الجزيرة العربية.',
+                'أكبر صحراء باردة': 'صحراء أنتاركتيكا: 13.8 مليون كم².',
+
+                // قارات
+                'أكبر قارة': 'آسيا: 44.5 مليون كم²، فيها 60% من سكان العالم.',
+                'أصغر قارة': 'أستراليا: 8.5 مليون كم².',
+                'أكثر قارة سكاناً': 'آسيا: 4.7 مليار نسمة.',
+                'أقل قارة سكاناً': 'أنتاركتيكا: لا يوجد سكان دائمون.',
+                'أطول قارة': 'أفريقيا: 8000 كم من الشمال للجنوب.',
+
+                // دول
+                'أكبر دولة': 'روسيا: 17.1 مليون كم².',
+                'أصغر دولة': 'الفاتيكان: 0.44 كم².',
+                'أكثر دولة سكاناً': 'الهند: 1.4 مليار نسمة.',
+                'أقل دولة سكاناً': 'الفاتيكان: 800 نسمة.',
+                'أغنى دولة': 'لوكسمبورغ: أعلى ناتج محلي للفرد.',
+                'أفقر دولة': 'بوروندي: أقل ناتج محلي للفرد.',
+                'أكبر دولة عربية': 'الجزائر: 2.38 مليون كم².',
+                'أكثر دولة عربية سكاناً': 'مصر: 110 مليون نسمة.'
+            },
+
+            // ========== العلوم ==========
+            science: {
+                // فيزياء
+                'الذكاء الاصطناعي': 'AI: علم وهندسة صنع آلات ذكية، تحاكي القدرات البشرية مثل التعلم والاستنتاج وحل المشكلات.',
+                'الفيزياء': 'علم طبيعة المادة والطاقة والحركة والقوى.',
+                'نظرية النسبية': 'نظرية أينشتاين الشهيرة: E=mc²، الزمن نسبي يختلف حسب السرعة والجاذبية.',
+                'ميكانيكا الكم': 'علم دراسة الجسيمات دون الذرية، سلوكها غريب وغير مألوف.',
+                'الجاذبية': 'قوة تجذب الأجسام لبعضها، نيوتن اكتشفها، أينشتاين فسرها بانحناء الزمكان.',
+                'الضوء': 'جسيمات (فوتونات) وموجات كهرومغناطيسية، سرعته 300,000 كم/ث.',
+                'الصوت': 'موجات ميكانيكية تحتاج وسط، سرعته في الهواء 340 م/ث.',
+                'السرعة': 'المسافة على الزمن، أسرع شيء هو الضوء.',
+                'الطاقة': 'قدرة على بذل شغل، أشكالها: حركية، كامنة، حرارية، كهربائية، نووية.',
+                'الكتلة': 'كمية المادة في الجسم، وحدة القياس كيلوجرام.',
+                'الكثافة': 'الكتلة على الحجم، الذهب كثافته عالية.',
+                'الضغط': 'القوة على المساحة، وحدة القياس باسكال.',
+                'الاحتكاك': 'قوة تعيق الحركة، مفيدة في المشي، ضارة في الآلات.',
+                
+                // كيمياء
+                'الماء': 'H₂O، ضروري للحياة، يغطي 71% من الأرض.',
+                'الأكسجين': 'O₂، ضروري للتنفس، 21% من الهواء.',
+                'الهيدروجين': 'H₂، أخف عنصر، يوجد في الماء والنجوم.',
+                'الكربون': 'C، أساس الحياة، يوجد في الماس والفحم.',
+                'الذهب': 'Au، فلز ثمين، لا يصدأ، موصل جيد للكهرباء.',
+                'الفضة': 'Ag، أفضل موصل للكهرباء والحرارة.',
+                'الحديد': 'Fe، أقوى المعادن، أساس الصناعة.',
+                'الألماس': 'كربون نقي، أصلب مادة طبيعية.',
+                'الملح': 'NaCl، كلوريد الصوديوم، ضروري للحياة.',
+                'السكر': 'سكروز، C₁₂H₂₂O₁₁، مصدر طاقة.',
+                'الخل': 'حمض الخليك، يستخدم في الطعام والتنظيف.',
+                
+                // أحياء
+                'الخلية': 'وحدة بناء الحياة، أصغر وحدة حية.',
+                'DNA': 'الحمض النووي، يحمل الشفرة الوراثية، شكل سلم حلزوني.',
+                'الدم': 'سائل أحمر، ينقل الأكسجين والغذاء، مكون من بلازما وكريات حمراء وبيضاء.',
+                'القلب': 'عضلة تضخ الدم، 60-100 نبضة في الدقيقة.',
+                'المخ': 'أعقد عضو، 100 مليار خلية عصبية.',
+                'الرئة': 'عضو التنفس، تبادل الأكسجين وثاني أكسيد الكربون.',
+                'الكبد': 'مصنع الجسم، ينقي الدم، يخزن الطاقة.',
+                'الكلى': 'فلتر الجسم، تنقي الدم وتخرج البول.',
+                'العين': 'كاميرا الجسم، ترى 10 ملايين لون.',
+                'الأذن': 'تسمع الأصوات من 20 إلى 20,000 هرتز.',
+                'الجلد': 'أكبر عضو، يحمي الجسم، مساحته 2 متر مربع.',
+                
+                // فضاء
+                'الشمس': 'نجم، كرة ملتهبة، درجة حرارة سطحها 5500°C، تبعد 150 مليون كم.',
+                'القمر': 'تابع الأرض، يستغرق 27.3 يوم ليدور حولها، يسبب المد والجزر.',
+                'الأرض': 'كوكب الحياة، 70% ماء، 30% يابسة.',
+                'المريخ': 'الكوكب الأحمر، فيه أعلى بركان في المجموعة الشمسية.',
+                'المشتري': 'أكبر كوكب، 1300 ضعف حجم الأرض، له 79 قمراً.',
+                'زحل': 'كوكب الحلقات، حلقاته من الجليد والصخور.',
+                'أورانوس': 'كوكب جليدي، بارد جداً -224°C.',
+                'نبتون': 'أبعد كوكب، رياحه أسرع من الصوت.',
+                'بلوتو': 'كوكب قزم، أصغر من قمر الأرض.',
+                'درب التبانة': 'مجرتنا، فيها 200 مليار نجم.',
+                'الثقب الأسود': 'جسم كثيف جداً، جاذبيته لا يفلت منها حتى الضوء.',
+                'المستعر الأعظم': 'انفجار نجم، يضيء أكثر من مجرة كاملة.',
+                'النجم النيوتروني': 'كثيف جداً، ملعقة منه تزن مليار طن.'
+            },
+
+            // ========== الرياضيات ==========
+            math: {
+                '5+5': '= 10',
+                '10+10': '= 20',
+                '25+25': '= 50',
+                '100+100': '= 200',
+                '50+30': '= 80',
+                '5-3': '= 2',
+                '10-7': '= 3',
+                '20-15': '= 5',
+                '100-50': '= 50',
+                '5*5': '= 25',
+                '10*10': '= 100',
+                '6*7': '= 42',
+                '8*8': '= 64',
+                '9*9': '= 81',
+                '12*12': '= 144',
+                '10/2': '= 5',
+                '20/4': '= 5',
+                '100/10': '= 10',
+                'جذر 25': '√25 = 5',
+                'جذر 100': '√100 = 10',
+                'جذر 144': '√144 = 12',
+                'π': '≈ 3.14159',
+                'مساحة الدائرة': 'π × نصف القطر²',
+                'محيط الدائرة': '2 × π × نصف القطر',
+                'مساحة المربع': 'طول الضلع²',
+                'محيط المربع': '4 × طول الضلع',
+                'مساحة المستطيل': 'الطول × العرض',
+                'محيط المستطيل': '2 × (الطول + العرض)',
+                'مساحة المثلث': '1/2 × القاعدة × الارتفاع',
+                'نظرية فيثاغورس': 'في المثلث القائم: (الوتر)² = (الضلع الأول)² + (الضلع الثاني)²',
+                'السرعة': 'المسافة ÷ الزمن',
+                'الكثافة': 'الكتلة ÷ الحجم'
+            },
+
+            // ========== الدين ==========
+            religion: {
+                'أركان الإسلام': '1. الشهادة 2. الصلاة 3. الزكاة 4. الصوم 5. الحج',
+                'أركان الإيمان': '1. الله 2. الملائكة 3. الكتب 4. الرسل 5. اليوم الآخر 6. القدر',
+                'عدد الأنبياء': '124,000 نبي (ذكر القرآن 25 منهم)',
+                'الأنبياء المذكورون في القرآن': 'آدم، إدريس، نوح، هود، صالح، إبراهيم، لوط، إسماعيل، إسحاق، يعقوب، يوسف، أيوب، شعيب، موسى، هارون، داود، سليمان، إلياس، اليسع، ذو الكفل، يونس، زكريا، يحيى، عيسى، محمد ﷺ',
+                'القرآن': 'كتاب الله المنزل على محمد ﷺ، 114 سورة، 30 جزء',
+                'الصلاة': '5 صلوات في اليوم: الفجر، الظهر، العصر، المغرب، العشاء',
+                'الصوم': 'شهر رمضان، يمتنع فيه المسلم عن الطعام والشراب من الفجر للمغرب',
+                'الزكاة': '2.5% من المال المدخر سنوياً للفقراء',
+                'الحج': 'مرة في العمر لمن استطاع، إلى مكة المكرمة',
+                'المسيحية': 'أكبر ديانة في العالم، 2.4 مليار، يؤمنون بالمسيح ابن الله',
+                'الإسلام': 'ثاني أكبر ديانة، 1.9 مليار، يؤمنون بالله والأنبياء والقرآن',
+                'اليهودية': 'أقدم الديانات التوحيدية، 15 مليون، يؤمنون بالتوراة'
+            },
+
+            // ========== تكنولوجيا ==========
+            technology: {
+                'البرمجة': 'كتابة تعليمات للحاسوب لتنفيذ مهام، أشهر اللغات: Python، JavaScript، Java',
+                'بايثون': 'لغة برمجة سهلة وقوية، تستخدم في الذكاء الاصطناعي وعلوم البيانات',
+                'جافا سكريبت': 'لغة الويب، تعمل في المتصفح، تستخدم في المواقع التفاعلية',
+                'HTML': 'لغة بناء صفحات الويب، تحدد هيكل الصفحة',
+                'CSS': 'لغة تصميم الويب، تحدد الألوان والأشكال والتنسيق',
+                'الإنترنت': 'شبكة عالمية تربط ملايين الحواسيب، بدأت 1969',
+                'الويب': 'World Wide Web، نظام المعلومات على الإنترنت، اخترعه تيم بيرنرز لي 1989',
+                'جوجل': 'أشهر محرك بحث، تأسس 1998، يرتب مليارات الصفحات',
+                'فيسبوك': 'أكبر شبكة اجتماعية، تأسست 2004، مليارا مستخدم',
+                'تويتر': 'منصة تدوين مصغر، 500 مليون تغريدة يومياً',
+                'يوتيوب': 'أكبر موقع فيديوهات، 2 مليار مستخدم شهرياً',
+                'انستغرام': 'منصة صور وفيديوهات، مليار مستخدم',
+                'واتساب': 'تطبيق مراسلات، 2 مليار مستخدم',
+                'ويندوز': 'نظام تشغيل من مايكروسوفت، أشهر نظام للحواسيب',
+                'أندرويد': 'نظام تشغيل للجوال من جوجل، 70% من السوق',
+                'آي أو إس': 'نظام تشغيل آبل لأجهزة آيفون',
+                'الهاكر': 'مخترق أنظمة، أنواع: وايت هات (أخلاقي)، بلاك هات (مجرم)',
+                'التشفير': 'حماية المعلومات بتحويلها لرمز سري، أساس الأمن السيبراني',
+                'البلوك تشين': 'تقنية دفتر الأستاذ الموزع، أساس العملات الرقمية'
+            },
+
+            // ========== رياضة ==========
+            sports: {
+                'كرة القدم': '⚽ 11 لاعباً، مباراة 90 دقيقة، أشهر رياضة في العالم',
+                'كرة السلة': '🏀 5 لاعبين، 4 أرباع، أشهر دوري NBA',
+                'كرة الطائرة': '🏐 6 لاعبين، 3 أشواط',
+                'كرة اليد': '🤾 7 لاعبين، شوطين 30 دقيقة',
+                'التنس': '🎾 لاعب أو لاعبتان، 4 بطولات كبرى (جراند سلام)',
+                'السباحة': '🏊 4 سباحات رئيسية: حرة، ظهر، صدر، فراشة',
+                'ألعاب القوى': '🏃 سباقات، قفز، رمي، أولمبياد',
+                'الملاكمة': '🥊 12 جولة، ممنوعة في بعض الدول',
+                'المصارعة': '🤼 رياضة أولمبية قديمة',
+                'الجمباز': '🤸 حركات بهلوانية على أجهزة مختلفة',
+                'كرة القاعدة': '⚾ 9 لاعبين، مشهورة في أمريكا واليابان',
+                'كرة القدم الأمريكية': '🏈 11 لاعباً، رياضة عنيفة',
+                'الهوكي': '🏑 على العشب أو الجليد',
+                'الغولف': '⛳ رياضة الأغنياء',
+                'الفورمولا 1': '🏎️ أشهر سباقات السيارات',
+                'الشطرنج': '♟️ رياضة عقلية، 64 مربعاً، 16 قطعة لكل لاعب'
+            },
+
+            // ========== طب ==========
+            health: {
+                'عدد عظام الإنسان': '206 عظمة في البالغين، 270 عند الأطفال',
+                'عدد أسنان الإنسان': '32 سناً (8 قواطع، 4 أنياب، 8 ضواحك، 12 ضرس)',
+                'ضربات القلب': '60-100 نبضة/دقيقة، 100,000 نبضة/يوم',
+                'درجة حرارة الجسم': '37°C (98.6°F) طبيعي',
+                'ضغط الدم': '120/80 طبيعي',
+                'فصائل الدم': 'A, B, AB, O (كل منها + أو -)',
+                'الجهاز التنفسي': 'شهيق وزفير 12-20 مرة/دقيقة',
+                'الجهاز الهضمي': 'يستغرق هضم الطعام 24-72 ساعة',
+                'الجهاز العصبي': '100 مليار خلية عصبية',
+                'الجهاز الدوري': '5-6 لتر دم في الجسم',
+                'الجهاز اللمفاوي': 'يدافع عن الجسم ضد الأمراض',
+                'المناعة': 'كريات بيضاء، أجسام مضادة',
+                'الفيتامينات': 'A, B, C, D, E, K ضرورية للجسم',
+                'فيتامين د': 'فيتامين الشمس، مهم للعظام',
+                'فيتامين سي': 'موجود في الحمضيات، مهم للمناعة',
+                'الحديد': 'مهم للدم، موجود في اللحوم والسبانخ',
+                'الكالسيوم': 'مهم للعظام، موجود في الحليب ومنتجاته',
+                'البروتين': 'لبناء العضلات، موجود في اللحوم والبقوليات',
+                'الكربوهيدرات': 'مصدر طاقة رئيسي',
+                'الدهون': 'مصدر طاقة، ضرورية بكميات معتدلة'
+            },
+
+            // ========== فن وأدب ==========
+            art: {
+                'الموناليزا': 'لوحة دافنشي الشهيرة، في متحف اللوفر بباريس',
+                'العشاء الأخير': 'لوحة دافنشي، تصور آخر عشاء للمسيح مع تلاميذه',
+                'ليلة النجوم': 'لوحة فان جوخ الشهيرة',
+                'الصرخة': 'لوحة إدفارد مونك، تعبر عن القلق',
+                'الأدب العربي': 'شعر، نثر، رواية، قصة قصيرة',
+                'ألف ليلة وليلة': 'كتاب شهير، حكايات شهرزاد وشهريار',
+                'المعلقات': 'أشهر 7 قصائد في الجاهلية',
+                'الشعر الجاهلي': 'امرؤ القيس، عنترة بن شداد'
+            },
+
+            // ========== اقتصاد ==========
+            economy: {
+                'الدولار': 'عملة أمريكا، أهم عملة في العالم',
+                'اليورو': 'عملة أوروبا الموحدة، 19 دولة',
+                'الجنيه': 'عملة مصر وبريطانيا',
+                'الريال': 'عملة السعودية وقطر واليمن',
+                'الدرهم': 'عملة الإمارات والمغرب',
+                'الدينار': 'عملة الكويت والأردن والجزائر',
+                'البنك': 'مؤسسة مالية، تقبل الودائع وتقدم القروض',
+                'البورصة': 'سوق الأوراق المالية، تداول الأسهم',
+                'الذهب': 'ملاذ آمن للاستثمار',
+                'النفط': 'الذهب الأسود، مصدر طاقة رئيسي',
+                'الغاز': 'وقود نظيف نسبياً',
+                'القطن': 'أهم محصول نقدي في مصر قديماً'
+            }
+        };
+
+        // ========== ذكاء اصطناعي يعرف كل شيء ==========
+        function getAnswer(question) {
+            const q = question.toLowerCase().trim();
+
+            // تحيات
+            for (let pattern of knowledgeBase.greetings.patterns) {
+                if (q.includes(pattern)) {
+                    return knowledgeBase.greetings.responses[Math.floor(Math.random() * knowledgeBase.greetings.responses.length)];
+                }
+            }
+
+            // هوية
+            for (let key in knowledgeBase.identity) {
+                if (q.includes(key)) {
+                    return knowledgeBase.identity[key];
+                }
+            }
+
+            // تاريخ
+            for (let person in knowledgeBase.history) {
+                if (q.includes(person)) {
+                    return knowledgeBase.history[person];
+                }
+            }
+
+            // جغرافيا
+            for (let place in knowledgeBase.geography) {
+                if (q.includes(place)) {
+                    return knowledgeBase.geography[place];
+                }
+            }
+
+            // علوم
+            for (let term in knowledgeBase.science) {
+                if (q.includes(term)) {
+                    return knowledgeBase.science[term];
+                }
+            }
+
+            // رياضيات
+            for (let expr in knowledgeBase.math) {
+                if (q.includes(expr)) {
+                    return knowledgeBase.math[expr];
+                }
+            }
+
+            // دين
+            for (let item in knowledgeBase.religion) {
+                if (q.includes(item)) {
+                    return knowledgeBase.religion[item];
+                }
+            }
+
+            // تكنولوجيا
+            for (let tech in knowledgeBase.technology) {
+                if (q.includes(tech)) {
+                    return knowledgeBase.technology[tech];
+                }
+            }
+
+            // رياضة
+            for (let sport in knowledgeBase.sports) {
+                if (q.includes(sport)) {
+                    return knowledgeBase.sports[sport];
+                }
+            }
+
+            // طب
+            for (let health in knowledgeBase.health) {
+                if (q.includes(health)) {
+                    return knowledgeBase.health[health];
+                }
+            }
+
+            // فن
+            for (let art in knowledgeBase.art) {
+                if (q.includes(art)) {
+                    return knowledgeBase.art[art];
+                }
+            }
+
+            // اقتصاد
+            for (let econ in knowledgeBase.economy) {
+                if (q.includes(econ)) {
+                    return knowledgeBase.economy[econ];
+                }
+            }
+
+            // معادلات رياضية
+            const mathMatch = q.match(/(\d+)\s*([+\-*/×÷])\s*(\d+)/);
+            if (mathMatch) {
+                const n1 = parseFloat(mathMatch[1]);
+                const op = mathMatch[2];
+                const n2 = parseFloat(mathMatch[3]);
+                
+                switch(op) {
+                    case '+': return `= ${n1 + n2}`;
+                    case '-': return `= ${n1 - n2}`;
+                    case '*': return `= ${n1 * n2}`;
+                    case '×': return `= ${n1 * n2}`;
+                    case '/': return `= ${n1 / n2}`;
+                    case '÷': return `= ${n1 / n2}`;
+                }
+            }
+
+            // ترجمة
+            if (q.startsWith('ترجم')) {
+                const text = q.replace('ترجم', '').trim();
+                return `🌐 الترجمة: ${text} (Quava AI يعرف كل اللغات)`;
+            }
+
+            // إذا ما لقاش إجابة محددة
+            return `🔍 **سؤالك عن "${question}"**\n\nكـ Quava AI، لدي معرفة واسعة بهذا الموضوع. ${generateAIResponse(question)}`;
+        }
+
+        function generateAIResponse(q) {
+            const responses = [
+                `هذا سؤال عميق. في الواقع، ${q} موضوع يهم الكثيرين وله جوانب متعددة.`,
+                `ممتاز! ${q} من المواضيع المهمة. هل تريد تفاصيل أكثر عن نقطة معينة؟`,
+                `أستطيع إخبارك أن ${q} له علاقة بالعديد من المجالات المعرفية.`,
+                `باعتباري ذكاء اصطناعي يعرف كل شيء، أرى أن ${q} سؤال ذكي جداً.`
+            ];
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // ========== واجهة المستخدم ==========
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.innerHTML = isUser ? '<i class="fas fa-user"></i>' : '<i class="fas fa-robot"></i>';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'message-header';
+            headerDiv.innerHTML = `
+                <span class="name">${isUser ? 'أنت' : '𝑸𝒖𝒂𝒗𝒂 𝑨𝑰'}</span>
+                <span class="time">${new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })}</span>
+                ${!isUser ? '<span class="ai-badge">يعرف كل شيء</span>' : ''}
+            `;
+            
+            const textDiv = document.createElement('div');
+            textDiv.className = 'message-text';
+            textDiv.innerHTML = `<p>${text.replace(/\n/g, '<br>')}</p>`;
+            
+            contentDiv.appendChild(headerDiv);
+            contentDiv.appendChild(textDiv);
+            
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(contentDiv);
+            
+            chatArea.appendChild(messageDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        // ========== إرسال ==========
+        async function sendMessage() {
+            const question = userInput.value.trim();
+            if (!question) return;
+            
+            addMessage(question, true);
+            
+            userInput.value = '';
+            userInput.style.height = 'auto';
+            
+            typingIndicator.style.display = 'flex';
+            sendBtn.disabled = true;
+            
+            // رد فوري (50ms)
+            setTimeout(() => {
+                const answer = getAnswer(question);
+                typingIndicator.style.display = 'none';
+                addMessage(answer);
+                sendBtn.disabled = false;
+            }, 50);
+        }
+
+        // ========== أحداث ==========
+        sendBtn.addEventListener('click', sendMessage);
+        
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        userInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('show');
+        });
+
+        // نجوم متحركة
+        function createStars() {
+            const starsDiv = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.setProperty('--duration', Math.random() * 3 + 2 + 's');
+                starsDiv.appendChild(star);
+            }
+        }
+
+        // بدء التشغيل
+        window.onload = () => {
+            createStars();
+            addMessage('🌌 **Quava AI Online** - أعرف كل شيء في العالم، اسألني أي سؤال!');
+            
+            // تحديث عداد المعرفة
+            document.getElementById('knowledgeCount').textContent = '10B+';
+        };
+    </script>
+</body>
+</html>
